@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Diwali, Mummy!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0d0d30; /* रात का बैकग्राउंड */
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+    .rocket {
+      width: 80px;
+      height: 160px;
+      background: #e63946;
+      position: absolute;
+      bottom: 20px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .rocket::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 10px;
+      width: 60px;
+      height: 60px;
+      background: #f1faee;
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    }
+    .flame {
+      position: absolute;
+      bottom: -30px;
+      left: calc(50% - 15px);
+      width: 30px;
+      height: 30px;
+      background: orange;
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    /* रॉकेट लांच एनीमेशन */
+    @keyframes launch {
+      0% { transform: translateY(0) scale(1); }
+      30% { opacity: 1; }
+      100% { transform: translateY(-90vh) scale(0.5); opacity: 0; }
+    }
+
+    /* Happy Diwali टेक्स्ट एनीमेशन */
+    .message {
+      position: absolute;
+      font-size: 3rem;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.5);
+      animation-fill-mode: forwards;
+    }
+    @keyframes showMessage {
+      0% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .fireworks {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .spark {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: yellow;
+      border-radius: 50%;
+      opacity: 0;
+      animation: sparkAnim 1.5s ease-out infinite;
+    }
+    @keyframes sparkAnim {
+      0% {
+        opacity: 1;
+        transform: translate(0,0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(‐200px, -200px) scale(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rocket" id="rocket">
+    <div class="flame" id="flame"></div>
+  </div>
+
+  <div class="message" id="message">Happy Diwali, sab logo ko ! 💥</div>
+
+  <div class="fireworks" id="fireworks"></div>
+
+  <script>
+    const rocket = document.getElementById('rocket');
+    const flame = document.getElementById('flame');
+    const message = document.getElementById('message');
+    const fireworks = document.getElementById('fireworks');
+
+    rocket.addEventListener('click', function() {
+      // फ्लेम दिखाओ
+      flame.style.opacity = '1';
+      // लांच एनीमेशन
+      rocket.style.animation = 'launch 2s ease-in forwards';
+      // 1.8 सेकंड बाद मैसेज और फायरवॉर्क्स दिखाओ
+      setTimeout(() => {
+        message.style.animation = 'showMessage 1s ease-out forwards';
+        spawnFireworks();
+      }, 1800);
+    });
+
+    function spawnFireworks() {
+      for (let i = 0; i < 50; i++) {
+        const spark = document.createElement('div');
+        spark.classList.add('spark');
+        spark.style.left = Math.random() * window.innerWidth + 'px';
+        spark.style.bottom = Math.random() * window.innerHeight + 'px';
+        spark.style.animationDelay = (Math.random() * 1) + 's';
+        fireworks.appendChild(spark);
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+
+ 
